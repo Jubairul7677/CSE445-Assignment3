@@ -1,0 +1,150 @@
+{
+  "rows": [
+    {
+      "dataset": "iris",
+      "algorithm": "svc",
+      "folds": [
+        1.0,
+        0.9667,
+        0.9,
+        1.0,
+        0.9333
+      ],
+      "cv_mean": 0.96,
+      "cv_std": 0.0435,
+      "ci95_half_width": 0.054
+    },
+    {
+      "dataset": "iris",
+      "algorithm": "decision_tree",
+      "folds": [
+        1.0,
+        0.9667,
+        0.9333,
+        0.9667,
+        0.9
+      ],
+      "cv_mean": 0.9533,
+      "cv_std": 0.038,
+      "ci95_half_width": 0.0472
+    },
+    {
+      "dataset": "iris",
+      "algorithm": "random_forest",
+      "folds": [
+        0.9667,
+        0.9667,
+        0.9333,
+        0.9667,
+        0.9
+      ],
+      "cv_mean": 0.9467,
+      "cv_std": 0.0298,
+      "ci95_half_width": 0.037
+    },
+    {
+      "dataset": "wine",
+      "algorithm": "svc",
+      "folds": [
+        0.9444,
+        1.0,
+        0.9722,
+        1.0,
+        1.0
+      ],
+      "cv_mean": 0.9833,
+      "cv_std": 0.0248,
+      "ci95_half_width": 0.0308
+    },
+    {
+      "dataset": "wine",
+      "algorithm": "decision_tree",
+      "folds": [
+        0.8889,
+        0.8611,
+        0.8889,
+        0.8286,
+        0.9429
+      ],
+      "cv_mean": 0.8821,
+      "cv_std": 0.0421,
+      "ci95_half_width": 0.0523
+    },
+    {
+      "dataset": "wine",
+      "algorithm": "random_forest",
+      "folds": [
+        0.9722,
+        1.0,
+        0.9722,
+        0.9429,
+        1.0
+      ],
+      "cv_mean": 0.9775,
+      "cv_std": 0.0238,
+      "ci95_half_width": 0.0296
+    }
+  ],
+  "tests": [
+    {
+      "dataset": "iris",
+      "pair": [
+        "svc",
+        "decision_tree"
+      ],
+      "mean_diff": 0.0067,
+      "t": 0.356,
+      "p": 0.7396
+    },
+    {
+      "dataset": "iris",
+      "pair": [
+        "svc",
+        "random_forest"
+      ],
+      "mean_diff": 0.0133,
+      "t": 0.667,
+      "p": 0.5415
+    },
+    {
+      "dataset": "iris",
+      "pair": [
+        "decision_tree",
+        "random_forest"
+      ],
+      "mean_diff": 0.0067,
+      "t": 0.667,
+      "p": 0.5415
+    },
+    {
+      "dataset": "wine",
+      "pair": [
+        "svc",
+        "decision_tree"
+      ],
+      "mean_diff": 0.1013,
+      "t": 2.919,
+      "p": 0.0433
+    },
+    {
+      "dataset": "wine",
+      "pair": [
+        "svc",
+        "random_forest"
+      ],
+      "mean_diff": 0.0059,
+      "t": 0.282,
+      "p": 0.7922
+    },
+    {
+      "dataset": "wine",
+      "pair": [
+        "decision_tree",
+        "random_forest"
+      ],
+      "mean_diff": -0.0954,
+      "t": -4.495,
+      "p": 0.0109
+    }
+  ]
+}

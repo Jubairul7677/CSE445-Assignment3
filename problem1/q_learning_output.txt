@@ -1,0 +1,33 @@
+alpha=0.1 gamma=0.9 epsilon=0.1 episodes=500 seed=42
+Episodes   1-100: mean steps = 2.24, mean reward = 1.00
+Episodes 101-200: mean steps = 2.19, mean reward = 1.00
+Episodes 201-300: mean steps = 2.24, mean reward = 1.00
+Episodes 301-400: mean steps = 2.15, mean reward = 1.00
+Episodes 401-500: mean steps = 2.10, mean reward = 1.00
+
+Final learned Q-table (* = terminal state)
+State             UP      DOWN      LEFT     RIGHT
+(0, 0)        0.9000    0.6716    0.4611    0.2026
+(0, 1)        0.6941    0.6414    0.6706    1.0000
+(1, 0)        0.6126    0.0000    0.0000    0.0000
+(1, 1)*       0.0000    0.0000    0.0000    0.0000
+
+Learned greedy policy: {'(0, 0)': ['UP'], '(0, 1)': ['RIGHT'], '(1, 0)': ['UP']}
+
+Theoretical Q* (Bellman optimality equation)
+State             UP      DOWN      LEFT     RIGHT
+(0, 0)        0.9000    0.8100    0.8100    0.9000
+(0, 1)        0.9000    0.8100    0.9000    1.0000
+(1, 0)        1.0000    0.9000    0.8100    0.9000
+(1, 1)*       0.0000    0.0000    0.0000    0.0000
+
+Optimal policy, including ties: {'(0, 0)': ['UP', 'RIGHT'], '(0, 1)': ['RIGHT'], '(1, 0)': ['UP']}
+
+Extra check: 5000 episodes with epsilon = 1.0
+State             UP      DOWN      LEFT     RIGHT
+(0, 0)        0.9000    0.8100    0.8100    0.9000
+(0, 1)        0.9000    0.8100    0.9000    1.0000
+(1, 0)        1.0000    0.9000    0.8100    0.9000
+(1, 1)*       0.0000    0.0000    0.0000    0.0000
+
+Largest |Q - Q*| in the extra check: 1.33e-15

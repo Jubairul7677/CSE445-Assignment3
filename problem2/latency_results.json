@@ -1,0 +1,38 @@
+{
+  "environment": {
+    "kernel": "6.6.114.1-microsoft-standard-WSL2",
+    "is_wsl": true,
+    "cpu": "AMD Ryzen 5 7235HS",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "ollama": "ollama version is 0.40.26",
+    "model": "llama3.2:3b",
+    "quantization": "Q4_K_M"
+  },
+  "first_load_s": 7.34,
+  "rows": [
+    {
+      "prompt": "short",
+      "runs": 5,
+      "mean_s": 0.47,
+      "std_s": 0.04,
+      "time_before_first_token_s": 0.036,
+      "tokens_per_s": 72.2
+    },
+    {
+      "prompt": "medium",
+      "runs": 5,
+      "mean_s": 1.61,
+      "std_s": 0.03,
+      "time_before_first_token_s": 0.019,
+      "tokens_per_s": 73.5
+    },
+    {
+      "prompt": "long",
+      "runs": 5,
+      "mean_s": 5.28,
+      "std_s": 0.39,
+      "time_before_first_token_s": 0.027,
+      "tokens_per_s": 72.5
+    }
+  ]
+}

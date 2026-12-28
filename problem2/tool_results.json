@@ -1,0 +1,471 @@
+[
+  {
+    "tool": "load_dataset_summary",
+    "args": {},
+    "result": {
+      "dataset": "iris",
+      "n_samples": 150,
+      "n_features": 4,
+      "feature_names": [
+        "sepal length (cm)",
+        "sepal width (cm)",
+        "petal length (cm)",
+        "petal width (cm)"
+      ],
+      "class_counts": {
+        "setosa": 50,
+        "versicolor": 50,
+        "virginica": 50
+      },
+      "missing_values": 0
+    }
+  },
+  {
+    "tool": "train_sklearn_model",
+    "args": {
+      "model_type": "random_forest"
+    },
+    "result": {
+      "model": "random_forest",
+      "dataset": "iris",
+      "test_accuracy": 0.9,
+      "cv_mean_accuracy": 0.9467,
+      "cv_std": 0.0298
+    }
+  },
+  {
+    "tool": "train_pytorch_mlp",
+    "args": {},
+    "result": {
+      "framework": "PyTorch",
+      "model": "mlp",
+      "dataset": "iris",
+      "hidden_dim": 32,
+      "epochs": 50,
+      "final_loss": 0.0887,
+      "test_accuracy": 0.9667
+    }
+  },
+  {
+    "tool": "hyperparameter_tuning",
+    "args": {
+      "model_type": "svc"
+    },
+    "result": {
+      "model": "svc",
+      "dataset": "iris",
+      "best_params": {
+        "svc__C": 0.1,
+        "svc__kernel": "linear"
+      },
+      "best_cv_accuracy": 0.975,
+      "test_accuracy": 0.9333
+    }
+  },
+  {
+    "tool": "hyperparameter_tuning",
+    "args": {
+      "model_type": "decision_tree"
+    },
+    "result": {
+      "model": "decision_tree",
+      "dataset": "iris",
+      "best_params": {
+        "criterion": "gini",
+        "max_depth": 3,
+        "min_samples_split": 2
+      },
+      "best_cv_accuracy": 0.9583,
+      "test_accuracy": 0.9667
+    }
+  },
+  {
+    "tool": "feature_reduction",
+    "args": {
+      "method": "pca",
+      "n_components": 3
+    },
+    "result": {
+      "dataset": "iris",
+      "method": "pca",
+      "original_features": 4,
+      "reduced_features": 3,
+      "cv_mean_accuracy": 0.9533,
+      "cv_std": 0.0506,
+      "all_features_cv_accuracy": 0.9533,
+      "explained_variance_ratio": [
+        0.7296,
+        0.2285,
+        0.0367
+      ],
+      "total_explained_variance": 0.9948
+    }
+  },
+  {
+    "tool": "feature_reduction",
+    "args": {
+      "method": "sequential",
+      "n_components": 3
+    },
+    "result": {
+      "dataset": "iris",
+      "method": "sequential",
+      "original_features": 4,
+      "reduced_features": 3,
+      "cv_mean_accuracy": 0.9533,
+      "cv_std": 0.0506,
+      "all_features_cv_accuracy": 0.9533,
+      "selected_features": [
+        "sepal length (cm)",
+        "petal length (cm)",
+        "petal width (cm)"
+      ]
+    }
+  },
+  {
+    "tool": "train_pytorch_regularized",
+    "args": {},
+    "result": {
+      "framework": "PyTorch",
+      "model": "regularized_mlp",
+      "dataset": "iris",
+      "hidden_dim": 32,
+      "num_layers": 2,
+      "epochs": 100,
+      "best_epoch": 62,
+      "dropout": 0.25,
+      "scheduler": "plateau",
+      "final_lr": 0.0003125,
+      "final_train_loss": 0.0433,
+      "best_val_loss": 0.2066,
+      "val_accuracy": 0.9333,
+      "test_accuracy": 0.9333
+    }
+  },
+  {
+    "tool": "load_dataset_summary",
+    "args": {},
+    "result": {
+      "dataset": "wine",
+      "n_samples": 178,
+      "n_features": 13,
+      "feature_names": [
+        "alcohol",
+        "malic_acid",
+        "ash",
+        "alcalinity_of_ash",
+        "magnesium",
+        "total_phenols",
+        "flavanoids",
+        "nonflavanoid_phenols",
+        "proanthocyanins",
+        "color_intensity",
+        "hue",
+        "od280/od315_of_diluted_wines",
+        "proline"
+      ],
+      "class_counts": {
+        "class_0": 59,
+        "class_1": 71,
+        "class_2": 48
+      },
+      "missing_values": 0
+    }
+  },
+  {
+    "tool": "train_sklearn_model",
+    "args": {
+      "model_type": "random_forest"
+    },
+    "result": {
+      "model": "random_forest",
+      "dataset": "wine",
+      "test_accuracy": 1.0,
+      "cv_mean_accuracy": 0.9775,
+      "cv_std": 0.0238
+    }
+  },
+  {
+    "tool": "train_pytorch_mlp",
+    "args": {},
+    "result": {
+      "framework": "PyTorch",
+      "model": "mlp",
+      "dataset": "wine",
+      "hidden_dim": 32,
+      "epochs": 50,
+      "final_loss": 0.0053,
+      "test_accuracy": 0.9722
+    }
+  },
+  {
+    "tool": "hyperparameter_tuning",
+    "args": {
+      "model_type": "svc"
+    },
+    "result": {
+      "model": "svc",
+      "dataset": "wine",
+      "best_params": {
+        "svc__C": 10,
+        "svc__gamma": "scale",
+        "svc__kernel": "rbf"
+      },
+      "best_cv_accuracy": 0.9931,
+      "test_accuracy": 0.9444
+    }
+  },
+  {
+    "tool": "hyperparameter_tuning",
+    "args": {
+      "model_type": "decision_tree"
+    },
+    "result": {
+      "model": "decision_tree",
+      "dataset": "wine",
+      "best_params": {
+        "criterion": "gini",
+        "max_depth": 4,
+        "min_samples_split": 2
+      },
+      "best_cv_accuracy": 0.9022,
+      "test_accuracy": 0.9444
+    }
+  },
+  {
+    "tool": "feature_reduction",
+    "args": {
+      "method": "pca",
+      "n_components": 3
+    },
+    "result": {
+      "dataset": "wine",
+      "method": "pca",
+      "original_features": 13,
+      "reduced_features": 3,
+      "cv_mean_accuracy": 0.9663,
+      "cv_std": 0.0123,
+      "all_features_cv_accuracy": 0.9833,
+      "explained_variance_ratio": [
+        0.362,
+        0.1921,
+        0.1112
+      ],
+      "total_explained_variance": 0.6653
+    }
+  },
+  {
+    "tool": "feature_reduction",
+    "args": {
+      "method": "sequential",
+      "n_components": 3
+    },
+    "result": {
+      "dataset": "wine",
+      "method": "sequential",
+      "original_features": 13,
+      "reduced_features": 3,
+      "cv_mean_accuracy": 0.9324,
+      "cv_std": 0.0257,
+      "all_features_cv_accuracy": 0.9833,
+      "selected_features": [
+        "alcohol",
+        "alcalinity_of_ash",
+        "flavanoids"
+      ]
+    }
+  },
+  {
+    "tool": "train_pytorch_regularized",
+    "args": {},
+    "result": {
+      "framework": "PyTorch",
+      "model": "regularized_mlp",
+      "dataset": "wine",
+      "hidden_dim": 32,
+      "num_layers": 2,
+      "epochs": 100,
+      "best_epoch": 21,
+      "dropout": 0.25,
+      "scheduler": "plateau",
+      "final_lr": 3.90625e-05,
+      "final_train_loss": 0.0131,
+      "best_val_loss": 0.0721,
+      "val_accuracy": 0.9722,
+      "test_accuracy": 1.0
+    }
+  },
+  {
+    "tool": "load_dataset_summary",
+    "args": {},
+    "result": {
+      "dataset": "breast_cancer",
+      "n_samples": 569,
+      "n_features": 30,
+      "feature_names": [
+        "mean radius",
+        "mean texture",
+        "mean perimeter",
+        "mean area",
+        "mean smoothness",
+        "mean compactness",
+        "mean concavity",
+        "mean concave points",
+        "mean symmetry",
+        "mean fractal dimension",
+        "radius error",
+        "texture error",
+        "perimeter error",
+        "area error",
+        "smoothness error",
+        "compactness error",
+        "concavity error",
+        "concave points error",
+        "symmetry error",
+        "fractal dimension error",
+        "worst radius",
+        "worst texture",
+        "worst perimeter",
+        "worst area",
+        "worst smoothness",
+        "worst compactness",
+        "worst concavity",
+        "worst concave points",
+        "worst symmetry",
+        "worst fractal dimension"
+      ],
+      "class_counts": {
+        "malignant": 212,
+        "benign": 357
+      },
+      "missing_values": 0
+    }
+  },
+  {
+    "tool": "train_sklearn_model",
+    "args": {
+      "model_type": "random_forest"
+    },
+    "result": {
+      "model": "random_forest",
+      "dataset": "breast_cancer",
+      "test_accuracy": 0.9561,
+      "malignant_recall": 0.9286,
+      "cv_mean_accuracy": 0.9561,
+      "cv_std": 0.0138
+    }
+  },
+  {
+    "tool": "train_pytorch_mlp",
+    "args": {},
+    "result": {
+      "framework": "PyTorch",
+      "model": "mlp",
+      "dataset": "breast_cancer",
+      "hidden_dim": 32,
+      "epochs": 50,
+      "final_loss": 0.031,
+      "test_accuracy": 0.9474,
+      "malignant_recall": 0.9524
+    }
+  },
+  {
+    "tool": "hyperparameter_tuning",
+    "args": {
+      "model_type": "svc"
+    },
+    "result": {
+      "model": "svc",
+      "dataset": "breast_cancer",
+      "best_params": {
+        "svc__C": 0.1,
+        "svc__kernel": "linear"
+      },
+      "best_cv_accuracy": 0.9758,
+      "test_accuracy": 0.9825,
+      "malignant_recall": 0.9762
+    }
+  },
+  {
+    "tool": "hyperparameter_tuning",
+    "args": {
+      "model_type": "decision_tree"
+    },
+    "result": {
+      "model": "decision_tree",
+      "dataset": "breast_cancer",
+      "best_params": {
+        "criterion": "entropy",
+        "max_depth": 3,
+        "min_samples_split": 2
+      },
+      "best_cv_accuracy": 0.9341,
+      "test_accuracy": 0.9474,
+      "malignant_recall": 0.9048
+    }
+  },
+  {
+    "tool": "feature_reduction",
+    "args": {
+      "method": "pca",
+      "n_components": 3
+    },
+    "result": {
+      "dataset": "breast_cancer",
+      "method": "pca",
+      "original_features": 30,
+      "reduced_features": 3,
+      "cv_mean_accuracy": 0.9421,
+      "cv_std": 0.0219,
+      "all_features_cv_accuracy": 0.9737,
+      "explained_variance_ratio": [
+        0.4427,
+        0.1897,
+        0.0939
+      ],
+      "total_explained_variance": 0.7264
+    }
+  },
+  {
+    "tool": "feature_reduction",
+    "args": {
+      "method": "sequential",
+      "n_components": 3
+    },
+    "result": {
+      "dataset": "breast_cancer",
+      "method": "sequential",
+      "original_features": 30,
+      "reduced_features": 3,
+      "cv_mean_accuracy": 0.9684,
+      "cv_std": 0.0133,
+      "all_features_cv_accuracy": 0.9737,
+      "selected_features": [
+        "worst texture",
+        "worst perimeter",
+        "worst smoothness"
+      ]
+    }
+  },
+  {
+    "tool": "train_pytorch_regularized",
+    "args": {},
+    "result": {
+      "framework": "PyTorch",
+      "model": "regularized_mlp",
+      "dataset": "breast_cancer",
+      "hidden_dim": 32,
+      "num_layers": 2,
+      "epochs": 100,
+      "best_epoch": 25,
+      "dropout": 0.25,
+      "scheduler": "plateau",
+      "final_lr": 3.90625e-05,
+      "final_train_loss": 0.0268,
+      "best_val_loss": 0.0544,
+      "val_accuracy": 0.9825,
+      "test_accuracy": 0.9474,
+      "malignant_recall": 0.9762
+    }
+  }
+]
